@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>「人に頼む力」深層心理テスト</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .start-screen {
+            text-align: center;
+        }
+        
+        .start-screen h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        
+        .start-screen .intro {
+            color: #666;
+            margin-bottom: 30px;
+            text-align: left;
+            line-height: 1.9;
+        }
+        
+        .start-screen .intro strong {
+            color: #667eea;
+            font-size: 18px;
+            display: block;
+            margin: 20px 0 10px 0;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .question-screen {
+            display: none;
+        }
+        
+        .progress-bar {
+            background: #f0f0f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+            border-radius: 10px;
+        }
+        
+        .progress-text {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+        }
+        
+        .question h3 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 20px;
+            line-height: 1.6;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 18px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            text-align: left;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            padding: 12px 30px;
+            font-size: 16px;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .result-screen {
+            display: none;
+        }
+        
+        .result-type {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .result-type h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .result-type .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .result-section {
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .result-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .result-section p {
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+        
+        .result-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .result-section li {
+            color: #555;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .result-section li:last-child {
+            border-bottom: none;
+        }
+        
+        .result-section li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .restart-btn {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .question h3 {
+                font-size: 18px;
+            }
+            
+            .option {
+                font-size: 14px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 「人に頼む力」深層心理テスト</h1>
+            <p>あなたの心の奥にある「頼めない理由」を診断します</p>
+        </div>
+        
+        <div class="content">
+            <!-- スタート画面 -->
+            <div class="start-screen" id="startScreen">
+                <h2>このテストについて</h2>
+                <div class="intro">
+                    <p>「人に頼みたいけど、なかなか言い出せない…」</p>
+                    <p>「頼むのが申し訳なくて、つい一人で抱え込んでしまう…」</p>
+                    <p>そんな経験、ありませんか?</p>
+                    
+                    <strong>🔍 このテストで分かること</strong>
+                    <p>10の質問から、あなたが人に頼めない<strong>深層心理</strong>を分析します。心理学理論(愛着理論・自己効力感・対人不安理論など)に基づき、あなたのタイプを5つの中から診断し、具体的なアドバイスをお届けします。</p>
+                    
+                    <strong>⏱️ 所要時間</strong>
+                    <p>約3分(全10問)</p>
+                    
+                    <strong>💡 ポイント</strong>
+                    <p>深く考えすぎず、直感で答えてください。正解・不正解はありません。</p>
+                </div>
+                <button class="btn" onclick="startTest()">テストを始める</button>
+            </div>
+            
+            <!-- 質問画面 -->
+            <div class="question-screen" id="questionScreen">
+                <div class="progress-text">
+                    <span id="currentQ">1</span> / 10
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div class="question">
+                    <h3 id="questionText"></h3>
+                    <div class="options" id="optionsContainer"></div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn" style="display: none;">戻る</button>
+                    <button class="btn" onclick="nextQuestion()" id="nextBtn" disabled>次へ</button>
+                </div>
+            </div>
+            
+            <!-- 結果画面 -->
+            <div class="result-screen" id="resultScreen">
+                <div class="result-type" id="resultType"></div>
+                <div id="resultContent"></div>
+                <div class="restart-btn">
+                    <button class="btn" onclick="restartTest()">もう一度診断する</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "友人が忙しそうにしている時、あなたはどう行動しますか？",
+                options: [
+                    { text: "状況を見て、適切なタイミングで相談する", score: { A: 2, B: 1, C: 0, D: 1, E: 0 } },
+                    { text: "迷惑になりそうなので、別の時にしよう", score: { A: 3, B: 1, C: 1, D: 2, E: 0 } },
+                    { text: "自分で解決できるよう頑張ってみる", score: { A: 1, B: 2, C: 3, D: 0, E: 1 } },
+                    { text: "断られるかもしれないけど、一応聞いてみる", score: { A: 0, B: 0, C: 0, D: 2, E: 1 } }
+                ]
+            },
+            {
+                q: "人に頼み事をして断られた時、あなたはどう感じますか？",
+                options: [
+                    { text: "仕方ない、他の方法を考えよう", score: { A: 1, B: 0, C: 1, D: 0, E: 0 } },
+                    { text: "やっぱり迷惑だったかな、と反省する", score: { A: 3, B: 2, C: 1, D: 1, E: 0 } },
+                    { text: "自分で何とかするべきだったと後悔する", score: { A: 1, B: 3, C: 3, D: 2, E: 1 } },
+                    { text: "人に頼むのはやはり難しいと感じる", score: { A: 2, B: 1, C: 2, D: 3, E: 2 } }
+                ]
+            },
+            {
+                q: "大きなプロジェクトを一人で任された時、あなたの最初の反応は？",
+                options: [
+                    { text: "計画を立てて、必要に応じて相談しよう", score: { A: 1, B: 0, C: 0, D: 0, E: 0 } },
+                    { text: "まずは自分でどこまでできるか試してみる", score: { A: 0, B: 1, C: 2, D: 1, E: 0 } },
+                    { text: "上司や同僚の反応が気になる", score: { A: 2, B: 3, C: 0, D: 2, E: 1 } },
+                    { text: "誰にどう相談すればいいか悩む", score: { A: 1, B: 1, C: 1, D: 2, E: 2 } }
+                ]
+            },
+            {
+                q: "「何か手伝えることがあったら言ってね」と言われた時の気持ちは？",
+                options: [
+                    { text: "ありがたい、本当に困った時はお願いしよう", score: { A: 0, B: 0, C: 0, D: 0, E: 0 } },
+                    { text: "嬉しいけど、実際に頼むのは気が引ける", score: { A: 3, B: 1, C: 1, D: 2, E: 1 } },
+                    { text: "社交辞令かもしれないと思ってしまう", score: { A: 1, B: 2, C: 0, D: 1, E: 3 } },
+                    { text: "自分で頑張るから大丈夫、と答える", score: { A: 1, B: 2, C: 3, D: 0, E: 1 } }
+                ]
+            },
+            {
+                q: "人に何かを頼む時、一番気になることは？",
+                options: [
+                    { text: "お互いにとって良い結果になるかどうか", score: { A: 1, B: 0, C: 0, D: 0, E: 0 } },
+                    { text: "相手の時間や労力を奪ってしまわないか", score: { A: 3, B: 1, C: 1, D: 1, E: 0 } },
+                    { text: "自分の能力不足を露呈してしまわないか", score: { A: 0, B: 3, C: 2, D: 1, E: 1 } },
+                    { text: "断られた時の気まずさや関係への影響", score: { A: 1, B: 1, C: 0, D: 3, E: 2 } }
+                ]
+            },
+            {
+                q: "子どもの頃を振り返って、家族に何かを頼む時はどんな感じでしたか？",
+                options: [
+                    { text: "普通に頼んで、できる範囲で助けてもらった", score: { A: 0, B: 0, C: 0, D: 0, E: 0 } },
+                    { text: "相手の様子を見てから、タイミングを計って頼んだ", score: { A: 3, B: 1, C: 1, D: 1, E: 0 } },
+                    { text: "まず自分で頑張って、無理な時だけ頼んだ", score: { A: 1, B: 2, C: 3, D: 0, E: 1 } },
+                    { text: "頼むこと自体に気を使うことが多かった", score: { A: 2, B: 1, C: 1, D: 2, E: 2 } }
+                ]
+            },
+            {
+                q: "同僚から「手伝いましょうか？」と声をかけられた時の反応は？",
+                options: [
+                    { text: "ありがとう、お願いします！", score: { A: 0, B: 0, C: 0, D: 0, E: 0 } },
+                    { text: "大丈夫ですが…でも、お時間があるなら", score: { A: 2, B: 1, C: 1, D: 1, E: 0 } },
+                    { text: "せっかくですが、自分でやります", score: { A: 1, B: 2, C: 3, D: 0, E: 1 } },
+                    { text: "本当に手伝ってくれるのか、少し疑ってしまう", score: { A: 0, B: 1, C: 0, D: 2, E: 3 } }
+                ]
+            },
+            {
+                q: "締切が近いのに作業が終わらない！そんな時のあなたは？",
+                options: [
+                    { text: "状況を説明して、助けを求める", score: { A: 0, B: 0, C: 0, D: 1, E: 0 } },
+                    { text: "何とか一人で仕上げようと頑張る", score: { A: 1, B: 2, C: 3, D: 0, E: 1 } },
+                    { text: "助けを求めたいが、なかなか言い出せない", score: { A: 3, B: 2, C: 1, D: 3, E: 1 } },
+                    { text: "みんな忙しそうで、頼みづらい", score: { A: 2, B: 1, C: 1, D: 2, E: 0 } }
+                ]
+            },
+            {
+                q: "人に助けてもらった後の気持ちで、最も近いものは？",
+                options: [
+                    { text: "素直にありがたいと感じる", score: { A: 0, B: 0, C: 0, D: 0, E: 0 } },
+                    { text: "感謝の気持ちと、申し訳なさの両方を感じる", score: { A: 3, B: 1, C: 1, D: 1, E: 0 } },
+                    { text: "お返しをしなければという責任を感じる", score: { A: 2, B: 2, C: 2, D: 1, E: 1 } },
+                    { text: "相手に借りを作ってしまった感じがする", score: { A: 1, B: 1, C: 1, D: 2, E: 2 } }
+                ]
+            },
+            {
+                q: "「人に頼らず、自分の力で解決する」という考えについて、どう思いますか？",
+                options: [
+                    { text: "大切だが、時には人の力を借りることも必要", score: { A: 1, B: 0, C: 1, D: 0, E: 0 } },
+                    { text: "基本的には自分でやるべきだと思う", score: { A: 1, B: 1, C: 3, D: 0, E: 1 } },
+                    { text: "理想だが、現実的には難しい面もある", score: { A: 2, B: 2, C: 1, D: 2, E: 1 } },
+                    { text: "自分一人では限界があることを認めている", score: { A: 1, B: 1, C: 0, D: 1, E: 0 } }
+                ]
+            }
+        ];
+
+        const results = {
+            A: {
+                type: "過剰配慮型",
+                subtitle: "相手を思いやるあまり、自分を後回しにしてしまうあなた",
+                description: "あなたは相手の気持ちや状況を深く考えすぎて、自分のニーズを後回しにしてしまう傾向があります。「迷惑をかけたくない」という優しさが、実は自分を追い詰めている可能性があります。",
+                psychological_basis: "愛着理論における「過剰適応」のパターンです。幼少期に他者のニーズを優先することで愛情を得てきた経験から、自己主張を控える習慣が形成されています。",
+                characteristics: [
+                    "相手が忙しそうだと声をかけられない",
+                    "「今じゃないかも」とタイミングを計り続ける",
+                    "頼んだ後も「大丈夫だったかな」と心配が続く",
+                    "相手の反応を過度に気にしてしまう"
+                ],
+                advice: [
+                    "「相手も頼られることで役立ちたい」と思っている可能性を信じましょう",
+                    "小さなお願いから始めて、頼ることの練習をしてみてください",
+                    "「相手が断る権利」も尊重しましょう。断られても関係は壊れません",
+                    "「お互い様」の関係は、あなたが頼ることでも成立します"
+                ]
+            },
+            B: {
+                type: "自己評価不安型",
+                subtitle: "「できない自分」を見せたくないあなた",
+                description: "あなたは人に頼むことで「無能だと思われる」「評価が下がる」と心配してしまいます。完璧主義的な面があり、弱みを見せることへの抵抗感が強いタイプです。",
+                psychological_basis: "自己効力感理論とパフォーマンス不安が関連しています。自己価値を「できること」で測る傾向があり、援助を求めることが自己否定につながると感じています。",
+                characteristics: [
+                    "「自分でできるはず」というプレッシャーを感じる",
+                    "頼むことが「負け」や「失敗」に感じられる",
+                    "他人からの評価を常に気にしている",
+                    "完璧にこなせない自分を責めてしまう"
+                ],
+                advice: [
+                    "「頼む力」も重要なスキルです。リーダーほど上手に頼みます",
+                    "完璧主義から「最善主義」へ。最良の結果を得るために頼ることも選択肢です",
+                    "あなたの価値は「何ができるか」だけで決まりません",
+                    "弱さを見せられる関係こそ、本当に強い人間関係です"
+                ]
+            },
+            C: {
+                type: "自立過剰型",
+                subtitle: "「自分のことは自分で」を貫きすぎるあなた",
+                description: "あなたは自立心が強く、人に頼ることを「甘え」や「依存」と捉えがちです。自力で何とかしようとする姿勢は素晴らしいですが、時に孤立を招くこともあります。",
+                psychological_basis: "回避型愛着スタイルの特徴が見られます。幼少期に「自分でやりなさい」と言われた経験や、頼っても応えてもらえなかった経験から、自己完結を学習した可能性があります。",
+                characteristics: [
+                    "「自分でできる」という信念が強い",
+                    "他人に頼ることを弱さだと感じる",
+                    "助けを求めることに罪悪感を覚える",
+                    "限界まで頑張ってしまい、燃え尽きることがある"
+                ],
+                advice: [
+                    "「頼ること」は弱さではなく、信頼の証です",
+                    "協力し合うことで、より大きな成果が生まれます",
+                    "時には他者の力を借りることも、成長の一部です",
+                    "「助けてほしい」と言える勇気を持ちましょう。それも強さです"
+                ]
+            },
+            D: {
+                type: "拒絶不安型",
+                subtitle: "断られることへの恐怖を抱えるあなた",
+                description: "あなたは「断られたらどうしよう」という不安が強く、頼むこと自体がストレスになっています。過去の拒絶体験が、現在の行動に影響を与えている可能性があります。",
+                psychological_basis: "拒絶感受性(Rejection Sensitivity)が高い状態です。過去の否定的な経験から、拒絶を予期し、それを避けるために援助を求めない防衛機制が働いています。",
+                characteristics: [
+                    "「NO」と言われることへの恐怖が強い",
+                    "断られた経験を何度も思い出してしまう",
+                    "頼む前から「断られるだろう」と予測してしまう",
+                    "拒絶を個人的な否定と受け取りやすい"
+                ],
+                advice: [
+                    "断られることは「あなた」の否定ではなく、「その依頼」への答えです",
+                    "相手にも事情があります。断られても関係は変わりません",
+                    "小さな頼み事から始めて、成功体験を積み重ねましょう",
+                    "断られても「聞いてみてよかった」と思える心の余裕を育てましょう"
+                ]
+            },
+            E: {
+                type: "対人不信型",
+                subtitle: "人を信じることへの不安を抱えるあなた",
+                description: "あなたは人に頼むことで「弱みを握られる」「裏切られる」といった不安を感じやすいタイプです。過去の対人関係で傷ついた経験が、現在の警戒心につながっている可能性があります。",
+                psychological_basis: "不安定型愛着や対人信頼感の低さが関連しています。幼少期の養育環境や過去の裏切り体験から、他者への基本的信頼感が揺らいでいる状態です。",
+                characteristics: [
+                    "相手の言葉の裏を読もうとしてしまう",
+                    "「本心ではないだろう」と疑ってしまう",
+                    "頼ることで弱みを見せたくない",
+                    "人間関係に距離を置きがち"
+                ],
+                advice: [
+                    "すべての人が信頼できなくても、一部の人は信頼できるはずです",
+                    "小さな信頼から始めて、徐々に関係を深めていきましょう",
+                    "あなたの警戒心は自己防衛として機能してきました。それを認めつつ、少しずつ心を開く練習をしましょう",
+                    "必要に応じて、カウンセリングなど専門家のサポートも検討してください"
+                ]
+            }
+        };
+
+        let currentQuestion = 0;
+        let answers = [];
+        let scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+
+        function startTest() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('questionScreen').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionText').textContent = question.q;
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+            document.getElementById('progressFill').style.width = ((currentQuestion + 1) / questions.length * 100) + '%';
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option.text;
+                optionDiv.onclick = () => selectOption(index);
+                
+                if (answers[currentQuestion] === index) {
+                    optionDiv.classList.add('selected');
+                }
+                
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            document.getElementById('prevBtn').style.display = currentQuestion > 0 ? 'block' : 'none';
+            document.getElementById('nextBtn').disabled = answers[currentQuestion] === undefined;
+            document.getElementById('nextBtn').textContent = currentQuestion === questions.length - 1 ? '結果を見る' : '次へ';
+        }
+
+        function selectOption(index) {
+            answers[currentQuestion] = index;
+            
+            // Update UI
+            document.querySelectorAll('.option').forEach((opt, i) => {
+                if (i === index) {
+                    opt.classList.add('selected');
+                } else {
+                    opt.classList.remove('selected');
+                }
+            });
+            
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                calculateResult();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function calculateResult() {
+            // Reset scores
+            scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+            
+            // Calculate scores
+            answers.forEach((answerIndex, questionIndex) => {
+                const question = questions[questionIndex];
+                const selectedOption = question.options[answerIndex];
+                
+                for (let type in selectedOption.score) {
+                    scores[type] += selectedOption.score[type];
+                }
+            });
+            
+            // Find highest score
+            let maxScore = 0;
+            let resultType = 'A';
+            
+            for (let type in scores) {
+                if (scores[type] > maxScore) {
+                    maxScore = scores[type];
+                    resultType = type;
+                }
+            }
+            
+            showResult(resultType);
+        }
+
+        function showResult(type) {
+            const result = results[type];
+            
+            document.getElementById('questionScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            
+            document.getElementById('resultType').innerHTML = `
+                <h2>${result.type}</h2>
+                <p class="subtitle">${result.subtitle}</p>
+            `;
+            
+            document.getElementById('resultContent').innerHTML = `
+                <div class="result-section">
+                    <h3>📊 診断結果</h3>
+                    <p>${result.description}</p>
+                </div>
+                
+                <div class="result-section">
+                    <h3>🧠 心理学的背景</h3>
+                    <p>${result.psychological_basis}</p>
+                </div>
+                
+                <div class="result-section">
+                    <h3>✨ あなたの特徴</h3>
+                    <ul>
+                        ${result.characteristics.map(c => `<li>${c}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="result-section">
+                    <h3>💡 改善のためのアドバイス</h3>
+                    <ul>
+                        ${result.advice.map(a => `<li>${a}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            answers = [];
+            scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+            
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'block';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
